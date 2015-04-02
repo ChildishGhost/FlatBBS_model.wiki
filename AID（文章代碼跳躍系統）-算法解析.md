@@ -18,8 +18,7 @@
 
 ======= 現在版本: 1.1 ========
 查詢介面
-
------
+```
 ☆ 板主:dust               Team. dual-Nest @二週目                看板≡dust≡
 [←]離開 [→]閱讀 [^P]發表 [b]進板畫面 [d]刪除 [V]投票 [TAB]精華區 [h]說明
   編號     日 期 作  者       文  章  標  題                評:○  人氣:1
@@ -44,25 +43,26 @@
    599   0 11/24 dust         ◇ [記事本] AIDs製作排程
    600 m   11/27 dust         ◇ [文件] CRH技術文件 (for 0.99beta)
  文章列表  (ry)回信 (S/a)搜尋/標題/作者 (~G)串列搜尋 (x)轉錄 (V)投票 (u)新聞
-------
+```
 值得注意的一點是畫面作用中時，游標仍會停在原本的位置上。
 看起來會很爽 XDD
 
 標題過長時會把前面的字樣省掉，變成：
-
+```
 │ [測試] 這是最長長長長長長長長長長長長長長長長長長長長長長長長長長的標題w │
-
+```
 話說這樣的長度(72bytes)就連more的Header都放不下XD
 
 
 
 ======= 編碼原理說明 ========
+```
 encode matrix       decode matrix
  1  0  1  0          1  0 -1  0
  1  1  0  1         -1  2  1 -1
  0  0  1  0          0  0  1  0
  1  1  0  2          0 -1  0  1
-
+```
 所有的文章代碼(AID)都是經過一特定的transformation後再編碼成一個英數混合字串。
 
 
@@ -71,7 +71,7 @@ encode matrix       decode matrix
 把各位數字以 column major 的順序塞進4x2的矩陣，
 接著和 encode matrix 相乘得到一個新的4x2的矩陣，
 再以 row major 順序轉成一數列後編碼輸出成一個8bytes長的字串。
-
+```
     (4AE8620A)        4  6                          18  6
 例如1256743434會轉出 10  2 ，以編碼矩陣處理後會變成 22 18 ，
                      14  0                          14  0
@@ -81,7 +81,7 @@ encode matrix       decode matrix
 再編碼成字串 'R' 'F' 'V' 'R' 'N' '0' '5' '3' →RFVRN053即為1256743434對應的AID
 
 透過此種規則所生成的AID共需要61種字元表示，在此使用了0~9、a~z和A~X。
-
+```
 
 
 解碼只要反轉所有步驟即可。
@@ -91,7 +91,7 @@ encode matrix       decode matrix
 
 
 : post.c: 新增 post_aidjump() 於某處
-
+```
 static int
 post_aidjump(xo)        /* dust.091215: AID跳躍功能(ver 1.1) */
   XO *xo;
@@ -317,11 +317,11 @@ post_query(xo)      /* dust.091213: 顯示文章資訊 */
 
   return post_head(xo);
 }
-
+```
 
 
 : post.c: post_state() 砍掉重練
-
+```
 static int
 post_state(xo)      /* dust.091213: 顯示文章資訊(站務專用版) */
   XO *xo;
@@ -409,7 +409,7 @@ post_state(xo)      /* dust.091213: 顯示文章資訊(站務專用版) */
 
   return post_body(xo);
 }
-
+```
 
 
 : 新增 lib/aid_codec.c
